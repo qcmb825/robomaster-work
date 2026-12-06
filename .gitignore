@@ -43,3 +43,6 @@ desktop.ini
 07-outpost-state/output/grid.csv
 07-outpost-state/output/test*/
 *.log
+
+# ===== 与作业无关的本地 agent 配置 =====
+.claude/

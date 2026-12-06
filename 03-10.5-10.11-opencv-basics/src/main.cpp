@@ -23,7 +23,9 @@
 #include <filesystem>
 #include <iostream>
 #include <string>
-
+#ifdef _WIN32
+#include <windows.h>
+#endif
 namespace fs = std::filesystem;
 
 namespace {
@@ -37,6 +39,10 @@ const char *kWindowName = "image_basics";
 
 
 int main(int argc, char **argv) {
+    #ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+    #endif
+    
     const std::string progName = fs::path(argc > 0 ? argv[0] : "").filename().string();
     std::string inputPath = kDefaultImage;
     bool showWindow = true;
