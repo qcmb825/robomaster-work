@@ -1,0 +1,27 @@
+图片读取成功：images/outpost_frame.png
+  宽度   : 1280 px
+  高度   : 1024 px
+  通道数 : 3
+
+灯条候选数量：4
+  #0  red  center=(  651.3,  722.5) L= 37.5 W=10.6 tilt= 6.3 area=    84
+  #1  red  center=(  709.8,  466.2) L= 17.6 W= 9.5 tilt=21.8 area=    56
+  #2  red  center=(  736.1,  720.0) L= 35.9 W=10.5 tilt= 3.8 area=   108
+  #3  red  center=(  783.8,  739.6) L= 23.5 W= 3.4 tilt= 8.1 area=    34
+
+装甲板候选数量：0
+[保存] output\mask_target.png
+[保存] output\mask_blue.png
+[保存] output\bars.png
+[保存] output\result.png
+[保存] output\detections.txt
+
+# 装甲板静态检测结果
+image=images/outpost_frame.png size=1280x1024
+bars=4 plates=0
+valid_plates=0
+
+[结论] 本图未检测到有效装甲板（0 个）。
+       请依次检查：颜色 mask 是否有白色区域 -> 灯条候选图是否有灯条
+       -> 配对参数是否过严（间距/长度比例）。
+结果已保存到 output/ 目录。

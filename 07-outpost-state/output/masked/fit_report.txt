@@ -1,0 +1,13 @@
+phase_mapping_A_minus_m120_plus_p120_rmse_m=0.196161
+phase_mapping_B_minus_p120_plus_m120_rmse_m=0.220572
+ratio=0.889327
+chosen_mapping=A
+observed_count=269
+rotation_center_m=0.20726,0.369686,2.79748
+axis=-0.0387141,-0.99887,0.0275618
+theta0_rad=-7.18044
+omega_rad_s=5.05425
+rmse_m=0.196161
+layer0_count=65 phase_span_deg=-96.9652
+layer1_count=103 phase_span_deg=-765.299
+layer2_count=101 phase_span_deg=-582.24

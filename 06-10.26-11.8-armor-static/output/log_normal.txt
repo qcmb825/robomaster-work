@@ -1,0 +1,34 @@
+图片读取成功：images/outpost_frame.png
+  宽度   : 1280 px
+  高度   : 1024 px
+  通道数 : 3
+
+灯条候选数量：4
+  #0  red  center=(  651.3,  722.5) L= 37.5 W=10.6 tilt= 6.3 area=    84
+  #1  red  center=(  709.8,  466.2) L= 17.6 W= 9.5 tilt=21.8 area=    56
+  #2  red  center=(  736.1,  720.0) L= 35.9 W=10.5 tilt= 3.8 area=   108
+  #3  red  center=(  783.8,  739.6) L= 23.5 W= 3.4 tilt= 8.1 area=    34
+
+装甲板候选数量：1
+[保存] output\mask_target.png
+[保存] output\mask_blue.png
+[保存] output\bars.png
+[保存] output\result.png
+[保存] output\result_zoom.png
+[保存] output\detections.txt
+
+# 装甲板静态检测结果
+image=images/outpost_frame.png size=1280x1024
+bars=4 plates=1
+[装甲板 0] color=red  valid=1
+    bbox    : x=649 y=702 w=89 h=40
+    center  : (693.67, 721.28)
+    corner0 (左上) : (649.21, 703.87)
+    corner1 (右上) : (737.26, 702.15)
+    corner2 (右下) : (734.87, 737.92)
+    corner3 (左下) : (653.35, 741.18)
+    灯条    : left=#0 right=#2  平均长度=36.70  间距/长度=2.31
+valid_plates=1
+
+[结论] 共检测到 1 块有效装甲板。
+结果已保存到 output/ 目录。

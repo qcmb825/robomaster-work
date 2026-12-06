@@ -1,0 +1,45 @@
+# ===== 构建产物（任务书明确要求不提交）=====
+build/
+build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+build.ninja
+rules.ninja
+.ninja_deps
+.ninja_log
+CTestTestfile.cmake
+
+# ===== 可执行文件与库（任务书要求不提交）=====
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.o
+*.obj
+*.dll.a
+*.exp
+*.pdb
+*.ilk
+
+# ===== IDE / 编辑器 =====
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln
+
+# ===== 操作系统垃圾文件 =====
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ===== 调参过程的中间数据（不是交付内容）=====
+07-outpost-state/output/probe*.csv
+07-outpost-state/output/probe_stats.txt
+07-outpost-state/output/grid.csv
+07-outpost-state/output/test*/
+*.log

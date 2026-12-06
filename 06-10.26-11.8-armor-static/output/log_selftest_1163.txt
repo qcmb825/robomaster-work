@@ -1,0 +1,27 @@
+图片读取成功：images\self_test\frame_1163.png
+  宽度   : 1280 px
+  高度   : 1024 px
+  通道数 : 3
+
+灯条候选数量：4
+  #0  red  center=(  503.4,  677.6) L= 27.5 W= 3.3 tilt= 9.5 area=    33
+  #1  red  center=(  555.5,  791.5) L= 27.0 W= 7.0 tilt= 0.0 area=    36
+  #2  red  center=(  640.7,  798.7) L= 36.9 W= 8.3 tilt=10.6 area=    45
+  #3  red  center=(  710.5,  460.9) L= 28.5 W= 9.7 tilt=12.5 area=    72
+
+装甲板候选数量：0
+[保存] output\mask_target.png
+[保存] output\mask_blue.png
+[保存] output\bars.png
+[保存] output\result.png
+[保存] output\detections.txt
+
+# 装甲板静态检测结果
+image=images\self_test\frame_1163.png size=1280x1024
+bars=4 plates=0
+valid_plates=0
+
+[结论] 本图未检测到有效装甲板（0 个）。
+       请依次检查：颜色 mask 是否有白色区域 -> 灯条候选图是否有灯条
+       -> 配对参数是否过严（间距/长度比例）。
+结果已保存到 output/ 目录。

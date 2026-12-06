@@ -1,0 +1,12 @@
+# 装甲板静态检测结果
+image=images/outpost_frame.png size=1280x1024
+bars=4 plates=1
+[装甲板 0] color=red  valid=1
+    bbox    : x=649 y=702 w=89 h=40
+    center  : (693.67, 721.28)
+    corner0 (左上) : (649.21, 703.87)
+    corner1 (右上) : (737.26, 702.15)
+    corner2 (右下) : (734.87, 737.92)
+    corner3 (左下) : (653.35, 741.18)
+    灯条    : left=#0 right=#2  平均长度=36.70  间距/长度=2.31
+valid_plates=1

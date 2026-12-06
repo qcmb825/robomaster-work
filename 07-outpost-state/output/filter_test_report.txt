@@ -1,0 +1,6 @@
+medianWindow=5 alpha=0.12
+MAE_0_99 raw=0.013498 filtered=0.00712871
+MAE_300_399 raw=0.013498 filtered=0.00691298
+err_150 raw=0.4 filtered=0.010645
+step_delay_s=0.18 (n=218)
+pass=1

@@ -1,0 +1,9 @@
+decoded=4210
+valid=1936
+masked_runs=1
+masked_frames=60
+last_valid_before_mask=1191
+first_valid_after_mask=1262
+recovery_seconds=0.016667
+fps=119.998
+candidates=2965

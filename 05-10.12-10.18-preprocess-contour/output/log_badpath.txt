@@ -1,0 +1,4 @@
+[ WARN:0@0.000] global loadsave.cpp:275 findDecoder imread_('images/wrong.png'): can't open/read file: check file path/integrity
+[错误] 图片读取失败：images/wrong.png
+        可能原因：路径错误、文件不存在、或不是图片格式。
+        用法：contour_detect.exe <图片路径>
