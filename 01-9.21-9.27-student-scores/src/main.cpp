@@ -88,6 +88,12 @@ int main(int argc, char **argv) {
         return 0;
     }
 
+    // ---- 录入结果输出 ----
+    // 任务书要求运行截图至少包含"学生信息输入结果"，所以读入后先把原始录入顺序打一遍，
+    // 让截图能同时看到：录入结果 -> 统计结果 -> 排序后列表。
+    std::cout << "\n===== 学生信息输入结果（共 " << students.size() << " 人）=====" << std::endl;
+    printStudents(students);
+
     const Stats stats = computeStats(students);
 
     // ---- 统计输出（平均分保留两位小数）----
