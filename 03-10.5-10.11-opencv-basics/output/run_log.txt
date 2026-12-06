@@ -1,0 +1,16 @@
+图片读取成功：images/input.jpg
+  宽度   : 960 px
+  高度   : 640 px
+  通道数 : 3
+  总像素 : 614400
+[保存] output\gray.png
+  灰度图通道数：1（1 = 已转成单通道）
+[保存] output\hsv.png
+  ROI    : x=240 y=160 w=480 h=320
+[保存] output\roi.png
+  缩放后 : 480 x 320（预期 480 x 320）
+[保存] output\resized.png
+[保存] output\result.png
+
+（--no-window：跳过 imshow/waitKey）
+全部结果已保存到 output/ 目录。

@@ -16,18 +16,69 @@
 | 输出目录不存在不能崩 | `fs::create_directories` | — |
 | 本周不加入滤波/阈值/形态学 | **确实没有**：全文只有 `cvtColor` / `Rect` / `resize` / 绘图函数 | — |
 
+## 提交物清单
+
+| 任务书要求的提交物 | 对应文件 |
+| --- | --- |
+| 完整 C++ 源代码 | `src/main.cpp`、`src/image_basic.cpp`、`include/image_basic.h` |
+| CMakeLists.txt | `CMakeLists.txt` |
+| 一张输入图片 | `images/input.jpg`（960×640，3 通道） |
+| 灰度图 | `output/gray.png` |
+| HSV 图 | `output/hsv.png`（另有 `hsv_h/s/v.png` 三通道拆分图） |
+| ROI 图 | `output/roi.png`（480×320） |
+| 缩放图 | `output/resized.png`（0.5× → 480×320） |
+| 最终结果图 | `output/result.png` |
+| 程序运行截图 | `output/screenshot_run.png`（左：imshow 窗口；右：终端输出） |
+| 简短说明：处理步骤 | 本文档 **「图片从读取到输出的处理流程」** 一节 |
+
 ## 目录结构
 
 ```
 03-10.5-10.11-opencv-basics/
-├── CMakeLists.txt
-├── include/image_basic.h      # 接口声明
-├── src/image_basic.cpp        # 图片操作实现
-├── src/main.cpp               # 流程与参数解析
-├── images/input.jpg           # 测试图片（960x640）
-├── output/                    # 程序自动创建
+├── CMakeLists.txt                 # find_package(OpenCV REQUIRED) + 自动拷贝 DLL
+├── include/image_basic.h          # 接口声明（声明"能做什么"）
+├── src/image_basic.cpp            # 图片操作实现（"怎么做"）
+├── src/main.cpp                   # 流程与参数解析（"按什么顺序做"）
+├── images/input.jpg               # 测试图片（960x640，3 通道）
+├── output/                        # 程序自动创建
+│   ├── gray.png                   # 灰度图（单通道）
+│   ├── hsv.png                    # HSV 图（3 通道）
+│   ├── hsv_h.png                  # H 通道拆分
+│   ├── hsv_s.png                  # S 通道拆分
+│   ├── hsv_v.png                  # V 通道拆分
+│   ├── roi.png                    # ROI 裁剪图（480x320）
+│   ├── resized.png                # 缩放图（0.5x -> 480x320）
+│   ├── result.png                 # 最终结果图（原图副本上画矩形/圆点/直线/文字）
+│   ├── screenshot_run.png         # 程序运行截图（左 imshow 窗口 / 右 终端输出）
+│   └── run_log.txt                # 完整终端输出文本
 └── README.md
 ```
+
+## 图片从读取到输出的处理流程
+
+一张 BGR 图读进来，一路产出 5 种中间结果 + 1 张标注图写盘，最后显示原图并等待按键。共 8 步：
+
+1. **读图** —— `cv::imread(path, IMREAD_COLOR)`，包在 `ib::loadImage()` 里。
+   `imread` 失败**不抛异常**、只返回空 Mat，所以必须显式判 `empty()`；为空就打印路径并 `return 1`。
+2. **报基本信息** —— `img.cols / img.rows / img.channels()`，打印 `960 / 640 / 3`，确认读进来的确实是彩色三通道。
+3. **建输出目录** —— `std::filesystem::create_directories("output")`。
+   目录已存在时返回 false 且不报错，所以可以无条件调用；必须放在所有 `imwrite` 之前。
+4. **转灰度** —— `cvtColor(img, gray, COLOR_BGR2GRAY)` → `output/gray.png`。
+   3 通道压成 1 通道，保存后回读 `channels()` 应为 1，用来自检转换确实生效。
+5. **转 HSV** —— `cvtColor(img, hsv, COLOR_BGR2HSV)` → `output/hsv.png`。
+   仍是 3 通道，但含义变成 H(0–179) / S(0–255) / V(0–255)；额外把三个通道 `split` 出来各存一张，
+   方便用肉眼看 H 通道的色相分布。
+6. **裁 ROI** —— `img(Rect(x, y, w, h))` → `output/roi.png`。
+   裁之前先检查 `x<0 || y<0 || x+w>cols || y+h>rows`：OpenCV 的 `Rect` 越界**不报错**，
+   而是静默截断返回一个更小的图，所以边界必须自己查；越界时只跳过 ROI 这一步，其余步骤照常跑完。
+7. **缩放** —— `resize(roi, resized, Size(), 0.5, 0.5)` → `output/resized.png`（按比例缩放，fx=fy=0.5）。
+   打印实际尺寸与 `(int)(w*0.5)` 的预期值做对比，确认没有被四舍五入吃掉一行一列。
+8. **画标注 + 收尾** —— `drawDemo()` 在 `img.clone()` 上依次画矩形、圆点、直线、文字 → `output/result.png`；
+   然后 `imshow("image_basics", img)` 显示**原图**、`waitKey(0)` 阻塞等待按键、`destroyAllWindows()` 关闭。
+   **一定要 `clone()`**：OpenCV 的 `Mat` 是引用计数共享的，直接在 `img` 上画会污染原图，
+   之后再保存原图就变形了。
+
+顺序上有一条硬约束：所有写盘都在 `create_directories` 之后，`imshow` 必须放最后——它会阻塞在 `waitKey(0)`。
 
 任务书建议的三个文件（`main.cpp` / `image_basic.h` / `image_basic.cpp`）就是这样拆的：
 头文件只放"能做什么"，源文件放"怎么做"，`main` 只负责流程和参数。
