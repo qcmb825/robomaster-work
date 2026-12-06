@@ -190,3 +190,9 @@ struct FrameResult {
 逐帧接入视频时只需要：读帧 → `detectArmorPlates(frame)` → 对 `valid` 的候选做 `solvePnP`。
 本帧的四个角点顺序（左上、右上、右下、左下）已经与任务书给的模型点顺序一一对应。
 
+
+## 程序运行截图
+
+`output/screenshot_run.png`：真实运行 `build/` 下可执行文件后的终端截屏，
+包含参数、各阶段输出与最终结论。`output/log_*.txt` 为对应的完整文本日志。
+
